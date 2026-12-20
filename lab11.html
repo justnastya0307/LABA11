@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа № 11. Адаптивная верстка с Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Минимальные высоты, чтобы структура была наглядной */
+    .block   { min-height: 150px; border-radius: .5rem; }
+    .news    { min-height: 420px; }
+    .banner  { min-height: 180px; }
+    .sidebar { min-height: 300px; }
+    .post    { min-height: 120px; }
+
+    /*
+      Баннер и боковая панель лежат в обёртке .side-wrap (правая колонка на xl).
+      Ниже xl обёртка «растворяется» (display: contents), и баннер с панелью
+      становятся прямыми элементами общей строки, поэтому для них работают
+      col-* и order-*. Гаттер g-4 для них возвращаем вручную.
+    */
+    @media (max-width: 1199.98px) {
+      .side-wrap { display: contents; }
+      .side-wrap > .col-item {
+        padding-left: calc(var(--bs-gutter-x) * .5);
+        padding-right: calc(var(--bs-gutter-x) * .5);
+        margin-top: var(--bs-gutter-y);
+      }
+    }
+    /* На xl: отступ между баннером и боковой панелью = g-4 */
+    @media (min-width: 1200px) {
+      .side-wrap > .banner-col { margin-bottom: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+
+    <h1 class="h4 mb-1">Лабораторная работа № 11. Адаптивная верстка с Bootstrap</h1>
+    <p class="text-muted">
+      Текущий брейкпоинт:
+      <span class="badge text-bg-dark">
+        <span class="d-sm-none">xs</span>
+        <span class="d-none d-sm-inline d-md-none">sm</span>
+        <span class="d-none d-md-inline d-lg-none">md</span>
+        <span class="d-none d-lg-inline d-xl-none">lg</span>
+        <span class="d-none d-xl-inline d-xxl-none">xl</span>
+        <span class="d-none d-xxl-inline">xxl</span>
+      </span>
+    </p>
+
+    <!-- Общая строка с гаттером g-4 -->
+    <div class="row g-4">
+
+      <!-- ГЛАВНАЯ НОВОСТЬ: xl — 8 колонок слева, md и меньше — 12 -->
+      <div class="col-12 col-xl-8 d-flex flex-column">
+        <div class="block news bg-primary text-white p-4 flex-grow-1">
+          <h2 class="h4">Главная новость</h2>
+          <p>Основной контент страницы. Внутри — вложенная сетка со списком постов.</p>
+
+          <h3 class="h6 text-uppercase mb-3">Список постов</h3>
+
+          <!-- Вложенная сетка: xl — 2×2, md — 4 колонки на пост, xs/sm — 12 -->
+          <div class="row g-4">
+            <div class="col-12 col-md-4 col-xl-6">
+              <div class="block post bg-light text-dark p-3">Пост 1</div>
+            </div>
+            <div class="col-12 col-md-4 col-xl-6">
+              <div class="block post bg-light text-dark p-3">Пост 2</div>
+            </div>
+            <div class="col-12 col-md-4 col-xl-6">
+              <div class="block post bg-light text-dark p-3">Пост 3</div>
+            </div>
+            <div class="col-12 col-md-4 col-xl-6">
+              <div class="block post bg-light text-dark p-3">Пост 4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка на xl: баннер сверху, боковая панель снизу -->
+      <div class="side-wrap col-xl-4 d-xl-flex flex-column">
+
+        <!--
+          РЕКЛАМНЫЙ БАННЕР
+          order-first — на мобильных (до md) баннер самый первый, хотя в HTML он ниже;
+          order-md-0  — с md и выше возвращается в обычный порядок.
+          md — 6 колонок, xl — 12 колонок внутри правой колонки (над панелью).
+        -->
+        <div class="col-item banner-col col-12 col-md-6 col-xl-12 order-first order-md-0 d-flex flex-column">
+          <div class="block banner bg-warning text-dark p-4 flex-grow-1">
+            <h2 class="h5">Рекламный баннер</h2>
+            <p class="mb-0">На телефоне он показывается первым.</p>
+          </div>
+        </div>
+
+        <!-- БОКОВАЯ ПАНЕЛЬ: md — 6 колонок, xl — под баннером справа -->
+        <div class="col-item col-12 col-md-6 col-xl-12 d-flex flex-column flex-xl-grow-1">
+          <div class="block sidebar bg-success text-white p-4 flex-grow-1">
+            <h2 class="h5">Боковая панель</h2>
+            <p class="mb-0">Ссылки, категории, архив и т.д.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

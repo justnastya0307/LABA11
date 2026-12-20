@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 1. Список дел</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; }
+    ul { padding-left: 20px; }
+    li { padding: 6px 10px; margin-bottom: 2px; }
+    button { padding: 8px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Список дел</h1>
+
+  <ul id="todo">
+    <li>Сделать зарядку</li>
+    <li>Купить продукты</li>
+    <li>Прочитать главу книги</li>
+    <li>Позвонить маме</li>
+    <li>Приготовить ужин</li>
+  </ul>
+
+  <button id="btn">Применить</button>
+
+  <script>
+    $(function () {
+      $('#btn').on('click', function () {
+        // 1. Изменить текст заголовка страницы
+        $('#title').text('Мой обновлённый список дел');
+
+        // 2. Чётные — серый, нечётные — белый
+        // (нумерация элементов в :even/:odd начинается с 0,
+        //  поэтому по порядку для пользователя 2-й, 4-й элементы — это :odd)
+        $('#todo li:odd').css('background-color', 'gray');
+        $('#todo li:even').css('background-color', 'white');
+
+        // 3. Добавить новый пункт в конец списка
+        $('#todo').append('<li>Изучить jQuery</li>');
+
+        // Новый пункт тоже красим по правилу
+        $('#todo li:odd').css('background-color', 'gray');
+        $('#todo li:even').css('background-color', 'white');
+
+        // Чтобы повторные нажатия не плодили пункты
+        $(this).prop('disabled', true);
+      });
+    });
+  </script>
+</body>
+</html>

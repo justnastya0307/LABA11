@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 2. Форма</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 6px; box-sizing: border-box; border: 2px solid #ccc; }
+    input.error { border-color: red; }
+    button { margin-top: 16px; padding: 8px 16px; cursor: pointer; }
+    #greeting { margin-top: 20px; font-size: 1.2em; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Форма</h1>
+
+  <form id="form">
+    <label for="name">Имя</label>
+    <input type="text" id="name" name="name">
+
+    <label for="password">Пароль</label>
+    <input type="password" id="password" name="password">
+
+    <button type="submit" id="send">Отправить</button>
+  </form>
+
+  <div id="greeting"></div>
+
+  <script>
+    $(function () {
+      // Проверка поля «Имя» при потере фокуса
+      $('#name').on('blur', function () {
+        if ($.trim($(this).val()) === '') {
+          $(this).addClass('error');
+        } else {
+          $(this).removeClass('error');
+        }
+      });
+
+      // Отправка формы без перезагрузки страницы
+      $('#form').on('submit', function (e) {
+        e.preventDefault();
+
+        var name = $.trim($('#name').val());
+
+        if (name === '') {
+          $('#name').addClass('error').focus();
+          $('#greeting').text('');
+          return;
+        }
+
+        $('#name').removeClass('error');
+        $('#greeting').text('Привет, ' + name + '!');
+      });
+    });
+  </script>
+</body>
+</html>
